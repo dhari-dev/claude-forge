@@ -15,17 +15,17 @@
 تحتاج Node.js نسخة 20 أو أحدث.
 
 ```bash
-npm install -g claude-forge-cli
+npm install -g @dhari.skiils/claude-forge
 claude-forge
 ```
 
 أو بدون تثبيت:
 
 ```bash
-npx claude-forge-cli
+npx @dhari.skiils/claude-forge
 ```
 
-> **ملاحظة مهمة:** اسم الحزمة على npm هو `claude-forge-cli`، لأن الاسم `claude-forge` محجوز لمشروع ثاني ما له علاقة. الأمر اللي ينثبت عندك اسمه `claude-forge`.
+> **ملاحظة مهمة:** اسم الحزمة على npm هو `@dhari.skiils/claude-forge`، لأن الاسم `claude-forge` محجوز لمشروع ثاني، و`claude-forge-cli` رفضه npm لأنه قريب من حزمة موجودة. الأمر اللي ينثبت عندك اسمه `claude-forge`.
 
 شغّله من مجلد المشروع، أو أعطه المسار:
 
@@ -84,7 +84,7 @@ claude-forge --install-skill
 ## الاستخدام في CI
 
 ```yaml
-- run: npx claude-forge-cli --strict --no-global
+- run: npx @dhari.skiils/claude-forge --strict --no-global
 ```
 
 ---

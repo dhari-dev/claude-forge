@@ -22,16 +22,16 @@
 ---
 
 ```bash
-npm install -g claude-forge-cli
+npm install -g @dhari.skiils/claude-forge
 claude-forge
 ```
 
-The npm package is **`claude-forge-cli`** (the name `claude-forge` on npm belongs to an unrelated project); the command it installs is `claude-forge`.
+The npm package is **`@dhari.skiils/claude-forge`** (the bare names `claude-forge` and `claude-forge-cli` are taken or too close to existing packages on npm); the command it installs is `claude-forge`.
 
 Or without installing:
 
 ```bash
-npx claude-forge-cli
+npx @dhari.skiils/claude-forge
 ```
 
 ```text
@@ -93,7 +93,7 @@ Claude then runs `claude-forge --json` before it commits, pushes or says a task 
 In CI:
 
 ```yaml
-- run: npx claude-forge-cli --strict --no-global
+- run: npx @dhari.skiils/claude-forge --strict --no-global
 ```
 
 ## Develop
@@ -120,7 +120,7 @@ Node.js 20 or newer. CI runs on Windows (Node.js 20, 22 and 24); the code uses o
 - **rule-conflict**: يكشف التعليمات المتناقضة، بالعربي والإنجليزي.
 - **ship-check**: يتأكد إن README وLICENSE و`.gitignore` والـ CI و`package.json` جاهزة.
 
-التشغيل: `npx claude-forge-cli`، ولتثبيت المهارة في Claude Code: `claude-forge --install-skill`.
+التشغيل: `npx @dhari.skiils/claude-forge`، ولتثبيت المهارة في Claude Code: `claude-forge --install-skill`.
 
 الدليل العربي الكامل: [README.ar.md](README.ar.md)
 

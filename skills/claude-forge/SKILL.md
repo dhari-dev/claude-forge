@@ -8,7 +8,7 @@ description: Run claude-forge pre-flight checks on a project before committing, 
 Zero-dependency CLI (Node.js 20+) with five checks. Run it from the project root:
 
 ```bash
-npx claude-forge-cli --json      # or: claude-forge --json if installed globally (npm i -g claude-forge-cli)
+npx @dhari.skiils/claude-forge --json      # or: claude-forge --json if installed globally (npm i -g @dhari.skiils/claude-forge)
 ```
 
 ## When to run

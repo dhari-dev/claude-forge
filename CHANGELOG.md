@@ -17,4 +17,4 @@ First release.
 - Hardened against hostile repositories: git config command execution, junction escapes, ReDoS, and secret leaks in output. See [SECURITY.md](SECURITY.md).
 
 ### Notes
-- Published on npm as `claude-forge-cli`; the installed command is `claude-forge`.
+- Published on npm as `@dhari.skiils/claude-forge`; the installed command is `claude-forge`.

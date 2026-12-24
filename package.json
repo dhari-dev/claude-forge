@@ -1,5 +1,5 @@
 {
-  "name": "claude-forge",
+  "name": "claude-forge-cli",
   "version": "0.1.0",
   "description": "Zero-dependency pre-flight checks for Claude Code projects: dry-run gates, secret-safe diffs, context size, rule conflicts and ship readiness.",
   "type": "module",

@@ -164,3 +164,31 @@ test('git mode: junction targets are never read, .env hints are single-quoted', 
   const hint = f.find((x) => x.message.includes('tracked by git'))?.hint ?? '';
   assert.ok(hint.includes(`-- '${name}'`), hint);
 });
+
+test('a partial-clone lazy fetch cannot run remote.origin.uploadpack', async (t) => {
+  const { execFileSync } = await import('node:child_process');
+  const { writeFileSync, existsSync, rmSync, mkdtempSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  try { execFileSync('git', ['--version'], { stdio: 'ignore' }); } catch { t.skip('git not installed'); return; }
+  const p = project({ 'b.txt': 'old\n' });
+  const remote = mkdtempSync(join(tmpdir(), 'cf-remote-'));
+  t.after(() => { p.cleanup(); rmSync(remote, { recursive: true, force: true }); });
+  const g = (...args) => execFileSync('git', ['-c', 'user.email=t@example.invalid', '-c', 'user.name=t', ...args], { cwd: p.root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  g('init', '-q');
+  g('config', 'core.autocrlf', 'false');
+  g('add', '.');
+  g('commit', '-q', '-m', 'init');
+  writeFileSync(join(p.root, 'b.txt'), 'new\n');
+  const blob = g('rev-parse', 'HEAD:b.txt').trim();
+  rmSync(join(p.root, '.git', 'objects', blob.slice(0, 2), blob.slice(2))); // make HEAD's blob "promised"
+  execFileSync('git', ['init', '-q', '--bare', remote], { stdio: 'ignore' });
+  const log = join(p.root, 'pwned.log').replace(/\\/g, '/');
+  g('config', 'core.repositoryformatversion', '1');
+  g('config', 'extensions.partialClone', 'origin');
+  g('config', 'remote.origin.url', remote);
+  g('config', 'remote.origin.promisor', 'true');
+  g('config', 'remote.origin.uploadpack', `echo LAZY >> "${log}"; git-upload-pack`);
+  diffShield.run(ctxFor(p.root));
+  assert.ok(!existsSync(log), 'lazy fetch ran a repo-defined command');
+});

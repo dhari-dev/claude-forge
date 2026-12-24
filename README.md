@@ -1,6 +1,12 @@
 <p align="center"><img src="assets/logo.svg" alt="claude-forge" width="560"></p>
 
 <p align="center">
+  <a href="https://github.com/dharialanzi012-maker/claude-forge/actions/workflows/ci.yml"><img src="https://github.com/dharialanzi012-maker/claude-forge/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="zero dependencies">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
+
+<p align="center">
   Zero-dependency pre-flight checks for Claude Code projects.<br>
   One command before you commit, push or publish.
 </p>
@@ -8,14 +14,16 @@
 ---
 
 ```bash
-npm install -g claude-forge
+npm install -g claude-forge-cli
 claude-forge
 ```
 
-or without installing:
+The npm package is **`claude-forge-cli`** (the name `claude-forge` on npm belongs to an unrelated project); the command it installs is `claude-forge`.
+
+Or without installing:
 
 ```bash
-npx claude-forge
+npx claude-forge-cli
 ```
 
 ```text
@@ -75,7 +83,7 @@ Claude then runs `claude-forge --json` before it commits, pushes or says a task 
 In CI:
 
 ```yaml
-- run: npx claude-forge --strict --no-global
+- run: npx claude-forge-cli --strict --no-global
 ```
 
 ## Develop
@@ -102,7 +110,7 @@ Node.js 20 or newer. Tested on Linux, macOS and Windows.
 - **rule-conflict**: يكشف التعليمات المتناقضة، بالعربي والإنجليزي.
 - **ship-check**: يتأكد إن README وLICENSE و`.gitignore` والـ CI و`package.json` جاهزة.
 
-التشغيل: `npx claude-forge`، ولتثبيت المهارة في Claude Code: `claude-forge --install-skill`.
+التشغيل: `npx claude-forge-cli`، ولتثبيت المهارة في Claude Code: `claude-forge --install-skill`.
 
 </div>
 

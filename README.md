@@ -104,7 +104,7 @@ npm run check     # syntax check + claude-forge on itself, strict
 npm run coverage  # node:test with built-in coverage
 ```
 
-Node.js 20 or newer. Tested on Linux, macOS and Windows.
+Node.js 20 or newer. CI runs on Windows (Node.js 20, 22 and 24); the code uses only portable Node.js APIs.
 
 ---
 

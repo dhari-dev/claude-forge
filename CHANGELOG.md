@@ -10,7 +10,7 @@ First release.
 - Five checks: `dry-run-gate`, `diff-shield` (with secret redaction), `context-distill`, `rule-conflict`, `ship-check`.
 - Options: `[dir]`, `--json`, `--strict`, `--ignore`, `--only`, `--no-global`, `--install-skill`, `--help`, `--version`.
 - Claude Code skill in `skills/claude-forge/SKILL.md`.
-- CI on Linux, macOS and Windows with Node.js 20, 22 and 24.
+- CI on Windows with Node.js 20, 22 and 24.
 - Docs: English and Arabic README, check reference, security policy.
 
 ### Security

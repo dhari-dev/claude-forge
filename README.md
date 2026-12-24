@@ -11,6 +11,14 @@
   One command before you commit, push or publish.
 </p>
 
+<p align="center">
+  <a href="README.ar.md">العربية</a> ·
+  <a href="docs/checks.md">Check reference</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
 ---
 
 ```bash
@@ -44,6 +52,8 @@ ship-check       ✔ passed    Ready to ship
 
 ## The five checks
 
+Full reference with SAFE / WARN / DANGER examples: [docs/checks.md](docs/checks.md).
+
 | Check | What it catches |
 |---|---|
 | **dry-run-gate** | Destructive commands in `package.json` scripts, `.sh/.ps1/.cmd/.bat`, Makefiles, GitHub workflows and `.claude/settings.json` hooks that have no `--dry-run` / `DRY_RUN` / `-WhatIf` gate: `rm -rf`, `Remove-Item -Recurse`, `rmdir /s`, `git push --force`, `git reset --hard`, `DROP TABLE`, `npm publish`. Any flag spelling counts (`-rf`, `-Rf`, `-fR`, `--recursive`), commands split with a trailing `\` are joined, and a guard word inside a comment does not count. Always an error, gate or not: recursive `rm` on `/`, `~`, `*`, a drive or an unquoted `$VAR`, `Remove-Item -Recurse` on a drive root, `curl … \| sh`, `mkfs` / `format C:`. |
@@ -68,7 +78,7 @@ ship-check       ✔ passed    Ready to ship
 
 ## Safe on untrusted folders
 
-claude-forge never runs a shell and never runs code from the folder it scans. Every git call disables what a hostile `.git/config` could use to run commands (`core.fsmonitor`, `filter.*.clean/process`, diff `textconv`, external diff, partial-clone lazy fetch), reads only files its own walk found (no junction or `../` escapes), and masks secrets in messages, hints, file names and `--json`.
+claude-forge never runs a shell and never runs code from the folder it scans. Every git call disables what a hostile `.git/config` could use to run commands (`core.fsmonitor`, `filter.*.clean/process`, diff `textconv`, external diff, partial-clone lazy fetch), reads only files its own walk found (no junction or `../` escapes), and masks secrets in messages, hints, file names and `--json`. Threat model and audit history: [SECURITY.md](SECURITY.md).
 
 **Exit codes:** `0` pass · `1` errors (or warnings with `--strict`) · `2` usage error or a crashed check.
 
@@ -111,6 +121,8 @@ Node.js 20 or newer. Tested on Linux, macOS and Windows.
 - **ship-check**: يتأكد إن README وLICENSE و`.gitignore` والـ CI و`package.json` جاهزة.
 
 التشغيل: `npx claude-forge-cli`، ولتثبيت المهارة في Claude Code: `claude-forge --install-skill`.
+
+الدليل العربي الكامل: [README.ar.md](README.ar.md)
 
 </div>
 

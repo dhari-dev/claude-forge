@@ -13,6 +13,10 @@
     "skills",
     "assets",
     "README.md",
+    "README.ar.md",
+    "docs",
+    "CHANGELOG.md",
+    "SECURITY.md",
     "LICENSE"
   ],
   "scripts": {

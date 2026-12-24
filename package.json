@@ -1,0 +1,37 @@
+{
+  "name": "claude-forge",
+  "version": "0.1.0",
+  "description": "Zero-dependency pre-flight checks for Claude Code projects: dry-run gates, secret-safe diffs, context size, rule conflicts and ship readiness.",
+  "type": "module",
+  "bin": {
+    "claude-forge": "bin/claude-forge.js"
+  },
+  "exports": "./src/cli.js",
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage",
+    "check": "node --check bin/claude-forge.js && node bin/claude-forge.js --strict --no-global",
+    "prepublishOnly": "npm test && npm run check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "cli",
+    "lint",
+    "secrets",
+    "pre-commit",
+    "skills"
+  ],
+  "license": "MIT"
+}

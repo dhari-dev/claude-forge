@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" role="img" aria-label="claude-forge">
+  <rect width="640" height="160" rx="20" fill="#0f1115"/>
+  <g transform="translate(40 34)">
+    <path d="M10 36h62l12-14h26v14c0 10-8 18-18 18H82l-8 18H30l-6-18H10z" fill="#e8793a"/>
+    <rect x="34" y="72" width="38" height="12" rx="3" fill="#e8793a"/>
+    <rect x="22" y="84" width="62" height="8" rx="3" fill="#b85a26"/>
+    <path d="M58 6l4 10M74 2l-2 12M88 10l-8 8" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="170" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="46" font-weight="700" fill="#f2f2f2">claude-forge</text>
+  <text x="172" y="124" font-family="ui-sans-serif, system-ui, Segoe UI, sans-serif" font-size="18" fill="#9aa0a6">pre-flight checks for Claude Code projects</text>
+</svg>

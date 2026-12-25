@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/logo.svg" alt="claude-forge" width="560"></p>
 
 <p align="center">
-  <a href="https://github.com/dharialanzi012-maker/claude-forge/actions/workflows/ci.yml"><img src="https://github.com/dharialanzi012-maker/claude-forge/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/dhari-dev/claude-forge/actions/workflows/ci.yml"><img src="https://github.com/dhari-dev/claude-forge/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="zero dependencies">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 </p>

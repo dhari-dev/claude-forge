@@ -5,7 +5,7 @@ Thanks for helping. claude-forge stays small on purpose: zero dependencies, plai
 ## Setup
 
 ```bash
-git clone https://github.com/dharialanzi012-maker/claude-forge.git
+git clone https://github.com/dhari-dev/claude-forge.git
 cd claude-forge
 npm test
 ```
